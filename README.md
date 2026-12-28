@@ -8,6 +8,8 @@
 
 Interactive visualisations that turn speech into a word network that grows as you talk. Watch Atatürk's *Nutuk* (1919-1927) unfold sentence by sentence, or switch on your microphone and map your own speech.
 
+The interface is in Turkish and English (`dil.js`); switch with the button or `?lang=en`.
+
 **Features**
 
 - `nutuk.html`: the full *Nutuk* as a growing word network
@@ -25,6 +27,8 @@ Interactive visualisations that turn speech into a word network that grows as yo
 ## Deutsch
 
 Interaktive Visualisierungen, die gesprochene Sprache in ein Wortnetz verwandeln, das beim Reden wächst. Sieh zu, wie sich Atatürks *Nutuk* (1919-1927) Satz für Satz entfaltet, oder schalte das Mikrofon ein und kartiere deine eigene Rede.
+
+Die Oberfläche gibt es auf Türkisch und Englisch (`dil.js`); Wechsel per Knopf oder `?lang=en`.
 
 **Funktionen**
 
@@ -44,6 +48,8 @@ Interaktive Visualisierungen, die gesprochene Sprache in ein Wortnetz verwandeln
 
 Visualizaciones interactivas que convierten el habla en una red de palabras que crece mientras hablas. Mira cómo se despliega el *Nutuk* de Atatürk (1919-1927) frase a frase, o enciende el micrófono y dibuja el mapa de tu propio discurso.
 
+La interfaz está en turco e inglés (`dil.js`); se cambia con el botón o con `?lang=en`.
+
 **Funciones**
 
 - `nutuk.html`: el *Nutuk* completo como red de palabras en crecimiento
@@ -61,6 +67,8 @@ Visualizaciones interactivas que convierten el habla en una red de palabras que 
 ## Türkçe
 
 Konuşmayı, söylendikçe büyüyen bir kelime ağına çeviren etkileşimli görselleştirmeler. Atatürk'ün *Nutuk*'unu (1919-1927) cümle cümle izle ya da mikrofonu açıp kendi konuşmanın haritasını çıkar.
+
+Arayüz Türkçe ve İngilizce (`dil.js`); düğmeyle ya da `?lang=en` ile değişir.
 
 **Özellikler**
 

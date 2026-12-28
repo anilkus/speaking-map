@@ -2,6 +2,7 @@
 <html lang="tr" data-mode="genel">
 <head>
 <meta charset="utf-8">
+<script src="dil.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Speaking Map · Konuş</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=Inter:wght@400;500;600&display=swap">
@@ -113,10 +114,10 @@ textarea{width:100%;height:140px;background:var(--bg);color:var(--text);border:1
   <div><nav class="tabs"><a href="./" class="home">SPEAKING MAP</a><a href="nutuk.html">Nutuk</a><a href="canli.html" data-m="genel">Konuş</a><a href="yukle.html" data-m="yukle">Sen yükle</a><a href="turkce.html" data-m="turkce">Türkçe konuş</a></nav><h1>Konuştukça oluşan kelime ağı</h1><div class="sub">Mikrofonu aç ve konuş. Söylediğin her anlamlı kelime bir düğüm olur, birbirine yakın söylenen kelimeler bağlanır. Tekrarladıkça düğümler büyür, bağlar kalınlaşır.</div></div>
   <div class="stats">
     <div class="stat" id="stTR" hidden><b id="sTR">%100</b><span>Türkçe</span></div>
-    <div class="stat"><b id="sW">0</b><span>kelime</span></div>
-    <div class="stat"><b id="sN">0</b><span>düğüm</span></div>
-    <div class="stat"><b id="sE">0</b><span>bağ</span></div>
-    <div class="stat"><b id="sT">0:00</b><span>süre</span></div>
+    <div class="stat"><b id="sW">0</b><span data-en="words">kelime</span></div>
+    <div class="stat"><b id="sN">0</b><span data-en="nodes">düğüm</span></div>
+    <div class="stat"><b id="sE">0</b><span data-en="links">bağ</span></div>
+    <div class="stat"><b id="sT">0:00</b><span data-en="time">süre</span></div>
   </div>
 </header>
 <div class="stage" id="stage">
@@ -172,7 +173,7 @@ const trLower=s=>s.replace(/I/g,"ı").replace(/İ/g,"i").toLowerCase();
 const STOP_TR=new Set(`üzerinde üzerine üzerinden merhaba selam günaydın ve veya ile ki de da bu şu o bir iki her hiç çok daha en pek gibi kadar için diye ama fakat lakin ancak yalnız ise ya mi mı mu mü ne niçin nasıl neden niye hem dahi bile zaten artık şimdi sonra önce yine tekrar ben sen biz siz onlar kendi böyle şöyle öyle bunlar şunlar orada burada şey şeyler bazı birçok diğer başka var yok değil olarak olan olduğu üzere dair rağmen göre karşı doğru beri ait aynı yani mesela belki elbette hatta işte hani falan filan tamam evet hayır ee eee ıı hmm aa yok bunu buna bunun bundan onu ona onun ondan şunu bizim bize bizi sizin size sizi benim bana beni onların onlara onları kim kimi hangi bütün tüm hep hiçbir biraz bazen sadece bence galiba acaba lütfen teşekkür ederim tabii tabi oldu olur olsun olmuş olacak oluyor olmak etmek yapmak ediyor ediyorum ettik ettim yaptık yaptım yapıyor yapıyoruz diyor dedim dedi demek gibi şimdi bugün yarın dün iyi kötü büyük küçük çünkü eğer veyahut şeyi şeyin şeye mı mi mu mü misin mısın musun müsün miyiz mıyız var mı yok mu sanki aslında açıkçası olabilir lazım gerek gerekiyor idi idir imiş olduğunu olduğu ettiği eden edilen edildi tarafından beraber istiyorum istiyoruz istiyor gelelim geçelim olduktan son üzerine bakın bak bakalım arkadaşlar efendim`.split(/\s+/));
 const STOP_EN=new Set(`the a an and or but if then so to of in on at by for with from as is are was were be been being am do does did have has had i you he she it we they me him her us them my your his its our their this that these those there here what which who whom whose when where why how all any both each few more most other some such no nor not only own same than too very can will just should now also about into over after before again once up down out off ok okay yeah yes um uh like really actually basically gonna wanna get got go going know think mean thing things lot well right`.split(/\s+/));
 const SUF=["lerinden","larından","lerinde","larında","lerini","larını","lerine","larına","lerin","ların","leri","ları","ler","lar","ımızın","imizin","ımızı","imizi","ımız","imiz","umuz","ümüz","ınız","iniz","unuz","ünüz","ndan","nden","nın","nin","nun","nün","dan","den","tan","ten","nda","nde","yla","yle","da","de","ta","te","ın","in","un","ün","ım","im","um","üm","sı","si","su","sü","yı","yi","yu","yü","ya","ye","na","ne","ı","i","u","ü","a","e"];
-let LANG="tr-TR";
+let LANG="tr-TR";const MDE=s=>EN?s.split("\n").map(l=>{const m=l.match(/^(#+ |- )?(.*)$/);return (m[1]||"")+cevir(m[2]).replace(/^Speaking Map · Konuşma raporu$/,"Speaking Map · Speech report").replace(/^(Toplam kelime|Anlamlı kelime|Farklı kök|Hız|Çeşitlilik \(MATTR\)|Türkçe oranı): /,(_,k)=>({"Toplam kelime":"Words in total","Anlamlı kelime":"Meaningful words","Farklı kök":"Different stems","Hız":"Speed","Türkçe oranı":"Share of Turkish"}[k]||"Variety (MATTR)")+": ").replace("kelime/dk","words/min").replace(/^En sık kelimeler$/,"Most frequent words")}).join("\n"):s;
 const VSUF=["ıyorsunuz","iyorsunuz","uyorsunuz","üyorsunuz","ıyoruz","iyoruz","uyoruz","üyoruz","ıyorum","iyorum","uyorum","üyorum","ıyorsun","iyorsun","ıyor","iyor","uyor","üyor","yor","acaksınız","eceksiniz","acağız","eceğiz","acağım","eceğim","acak","ecek","abilir","ebilir","abil","ebil","mıştır","miştir","muştur","müştür","mışız","mişiz","mış","miş","muş","müş","dığı","diği","duğu","düğü","tığı","tiği","tuğu","tüğü","dığ","diğ","duğ","düğ","tığ","tiğ","tuğ","tüğ","dınız","diniz","dunuz","dünüz","dık","dik","duk","dük","tık","tik","tuk","tük","dım","dim","dum","düm","dı","di","du","dü","tı","ti","tu","tü","ması","mesi","malı","meli","mak","mek","arak","erek","ınca","ince","unca","ünce","dır","dir","dur","dür","tır","tir","tur","tür","ıl","il","ul","ül"];
 const ALLSUF=[...SUF.map(x=>[x,x.length===1?3:4]),...VSUF.map(x=>[x,3])].sort((a,b)=>b[0].length-a[0].length);
 const KEEP=new Set("yardım kadın veri yapay gelecek bilgi bilim bilinç model devlet yazılım yaşam anlam alan durum ülke dünya kültür ödül mühendis".split(" "));
@@ -2036,7 +2037,7 @@ function loop(){
   if(clusterOn&&performance.now()-lastClusterT>2000){lastClusterT=performance.now();clusterize();renderLegend()}
   draw();if(frame%30===0)stats();frame++;requestAnimationFrame(loop);
 }
-const fmt=n=>n.toLocaleString("tr-TR");
+const fmt=n=>n.toLocaleString(EN?"en-GB":"tr-TR");
 function stats(){renderTrPanel();if(MODE==="turkce"){const bd=document.getElementById("board");const want=!(rawWords>0);if(bd.hidden!==want)bd.hidden=want}if(MODE==="turkce"&&document.getElementById("board").querySelector(".mtop b")){const r=trRatio();document.querySelector("#board .mtop b").textContent="%"+r.toFixed(1);document.querySelector("#board .mbar i").style.width=r+"%"}if(MODE==="turkce"){const e=document.getElementById("sTR");if(e)e.textContent="%"+trRatio().toFixed(0)}
   document.getElementById("sW").textContent=fmt(nWords);document.getElementById("sN").textContent=shown.length;document.getElementById("sE").textContent=fmt(E.size);
   if(startT){const s=Math.floor((Date.now()-startT)/1000);document.getElementById("sT").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
@@ -2130,6 +2131,7 @@ if(engSel&&MODE==="genel"){engSel.querySelector('option[value="hibrit"]').remove
 if(engSel){try{const v=localStorage.getItem("sm-engine-"+MODE);if(v&&[...engSel.options].some(o=>o.value===v))engSel.value=v}catch(_){}
   engSel.onchange=()=>{try{localStorage.setItem("sm-engine-"+MODE,engSel.value)}catch(_){}engineNote();if(listening){const nw=nWords;nWords=0;stopRec();nWords=nw;startListening()}}}
 engineNote();
+if(EN&&MODE!=="turkce"){LANG="en-US";document.getElementById("lang").value=LANG}
 document.getElementById("lang").onchange=e=>{LANG=e.target.value;if(listening){const nw=nWords;nWords=0;stopRec();nWords=nw;startListening()}};
 // --- Whisper Web Worker (arayüz donmasın diye ayrı iş parçacığında)
 const WCODE=`let pipe=null,cur="";
@@ -2361,18 +2363,18 @@ function buildReport(){
   const fl=flow();
   const once=all.filter(n=>n.c===1).length;
   const ins=[];
-  if(top10.length)ins.push(`Konuşmanın ana ekseni <b>${esc(label(top10[0]))}</b> (${top10[0].c} kez)`+(top10[1]?`, onu <b>${esc(label(top10[1]))}</b> ve <b>${esc(label(top10[2]||top10[1]))}</b> izliyor.`:"."));
-  if(clusters.length>=2)ins.push(`Konuşma ${clusters.length} belirgin konu etrafında toplanıyor: ${clusters.map(c=>`<span class="cl" style="--c:${c.color}">${esc(c.name)}</span>`).join(", ")}.`);
-  else if(clusters.length===1)ins.push(`Konuşma tek bir konu etrafında yoğunlaşıyor: <span class="cl" style="--c:${clusters[0].color}">${esc(clusters[0].name)}</span>.`);
+  if(top10.length)ins.push(EN?`The talk centres on <b>${esc(label(top10[0]))}</b> (${top10[0].c} times)`+(top10[1]?`, followed by <b>${esc(label(top10[1]))}</b> and <b>${esc(label(top10[2]||top10[1]))}</b>.`:"."):`Konuşmanın ana ekseni <b>${esc(label(top10[0]))}</b> (${top10[0].c} kez)`+(top10[1]?`, onu <b>${esc(label(top10[1]))}</b> ve <b>${esc(label(top10[2]||top10[1]))}</b> izliyor.`:"."));
+  if(clusters.length>=2)ins.push(EN?`It gathers around ${clusters.length} clear topics: ${clusters.map(c=>`<span class="cl" style="--c:${c.color}">${esc(c.name)}</span>`).join(", ")}.`:`Konuşma ${clusters.length} belirgin konu etrafında toplanıyor: ${clusters.map(c=>`<span class="cl" style="--c:${c.color}">${esc(c.name)}</span>`).join(", ")}.`);
+  else if(clusters.length===1)ins.push(EN?`It concentrates on a single topic: <b>${esc(clusters[0].name)}</b>.`:`Konuşma tek bir konu etrafında yoğunlaşıyor: <span class="cl" style="--c:${clusters[0].color}">${esc(clusters[0].name)}</span>.`);
   {const Y=entList("yer"),O=entList("ozel"),K=entList("kalip");
-   if(Y.length)ins.push(`${Y.length} farklı yerden bahsedildi${Y[0].c>1?`, en çok <b>${esc(label(Y[0]))}</b> (${Y[0].c} kez)`:""}.`);
-   if(O.length)ins.push(`${O.length} kişi, kurum ya da marka adı geçti${O[0].c>1?`, en çok <b>${esc(label(O[0]))}</b> (${O[0].c} kez)`:""}.`);
-   if(K.length)ins.push(`Sık tekrarlanan kalıplar: ${K.slice(0,4).map(n=>`<b>${esc(label(n))}</b>`).join(", ")}.`);}
-  if(bridge)ins.push(`<b>${esc(label(bridge))}</b> farklı konuları birbirine bağlayan köprü kelime.`);
-  if(fl){const a=fl[0].slice(0,2).map(label),c=fl[2].slice(0,2).map(label);if(a.length&&c.length)ins.push(`Başta <b>${esc(a.join(", "))}</b> öne çıkıyor, sonlara doğru konu <b>${esc(c.join(", "))}</b> tarafına kayıyor.`)}
-  if(seqKeys.length>=100)ins.push(`Kelime çeşitliliği ${div>=0.8?"yüksek":div>=0.65?"orta":"düşük"} (${div.toFixed(2)}): ${div>=0.8?"konuşma geniş bir sözcük dağarcığıyla ilerliyor.":div>=0.65?"bazı kavramlar bilinçli olarak tekrar ediliyor.":"aynı kelimelere sık dönülüyor, konuşma birkaç kavrama odaklı."}`);
-  if(wpm)ins.push(`Konuşma hızı dakikada yaklaşık <b>${wpm}</b> kelime: ${wpm<110?"sakin ve yavaş bir tempo.":wpm<=160?"rahat takip edilen, doğal bir tempo.":"hızlı bir tempo, dinleyici için yer yer zorlayıcı olabilir."}`);
-  if(rawWords>=50&&fillN>0){const r=fillN/rawWords*100;ins.push(`Dolgu kelimeler toplam kelimelerin %${r.toFixed(1)}'i${fill.length?` (en çok "${esc(fill[0][0])}", ${fill[0][1]} kez)`:""}: ${r<2?"oldukça akıcı.":r<5?"normal düzeyde.":"azaltılabilir."}`)}
+   if(Y.length)ins.push(EN?`Places mentioned: ${Y.length}${Y[0].c>1?`, most often <b>${esc(label(Y[0]))}</b> (${Y[0].c} times)`:""}.`:`${Y.length} farklı yerden bahsedildi${Y[0].c>1?`, en çok <b>${esc(label(Y[0]))}</b> (${Y[0].c} kez)`:""}.`);
+   if(O.length)ins.push(EN?`People, institutions or brands named: ${O.length}${O[0].c>1?`, most often <b>${esc(label(O[0]))}</b> (${O[0].c} times)`:""}.`:`${O.length} kişi, kurum ya da marka adı geçti${O[0].c>1?`, en çok <b>${esc(label(O[0]))}</b> (${O[0].c} kez)`:""}.`);
+   if(K.length)ins.push(EN?`Phrases repeated often: ${K.slice(0,4).map(n=>`<b>${esc(label(n))}</b>`).join(", ")}.`:`Sık tekrarlanan kalıplar: ${K.slice(0,4).map(n=>`<b>${esc(label(n))}</b>`).join(", ")}.`);}
+  if(bridge)ins.push(EN?`<b>${esc(label(bridge))}</b> is a bridge word that links different topics.`:`<b>${esc(label(bridge))}</b> farklı konuları birbirine bağlayan köprü kelime.`);
+  if(fl){const a=fl[0].slice(0,2).map(label),c=fl[2].slice(0,2).map(label);if(a.length&&c.length)ins.push(EN?`<b>${esc(a.join(", "))}</b> stands out at the start; towards the end the topic moves to <b>${esc(c.join(", "))}</b>.`:`Başta <b>${esc(a.join(", "))}</b> öne çıkıyor, sonlara doğru konu <b>${esc(c.join(", "))}</b> tarafına kayıyor.`)}
+  if(seqKeys.length>=100)ins.push(EN?`Word variety is ${div>=0.8?"high":div>=0.65?"medium":"low"} (${div.toFixed(2)}): ${div>=0.8?"the talk uses a wide vocabulary.":div>=0.65?"some concepts come back again and again.":"the same words return often, the talk focuses on a few concepts."}`:`Kelime çeşitliliği ${div>=0.8?"yüksek":div>=0.65?"orta":"düşük"} (${div.toFixed(2)}): ${div>=0.8?"konuşma geniş bir sözcük dağarcığıyla ilerliyor.":div>=0.65?"bazı kavramlar bilinçli olarak tekrar ediliyor.":"aynı kelimelere sık dönülüyor, konuşma birkaç kavrama odaklı."}`);
+  if(wpm)ins.push(EN?`Speed: about <b>${wpm}</b> words per minute: ${wpm<110?"calm and slow.":wpm<=160?"natural and easy to follow.":"fast, listeners may find it hard in places."}`:`Konuşma hızı dakikada yaklaşık <b>${wpm}</b> kelime: ${wpm<110?"sakin ve yavaş bir tempo.":wpm<=160?"rahat takip edilen, doğal bir tempo.":"hızlı bir tempo, dinleyici için yer yer zorlayıcı olabilir."}`);
+  if(rawWords>=50&&fillN>0){const r=fillN/rawWords*100;ins.push(EN?`Filler words make up ${r.toFixed(1)}% of all words${fill.length?` (most often "${esc(fill[0][0])}", ${fill[0][1]} times)`:""}: ${r<2?"very fluent.":r<5?"a normal level.":"could be fewer."}`:`Dolgu kelimeler toplam kelimelerin %${r.toFixed(1)}'i${fill.length?` (en çok "${esc(fill[0][0])}", ${fill[0][1]} kez)`:""}: ${r<2?"oldukça akıcı.":r<5?"normal düzeyde.":"azaltılabilir."}`)}
   return {clusters,bridge,top10,pairs,hubs,div,wpm,fill,fillN,fl,once,ins,listenMs};
 }
 const drawer=document.getElementById("report");
@@ -2412,8 +2414,8 @@ function openReport(){
     (R.clusters.length?"\n\n## Konu kümeleri\n\n"+R.clusters.map(c=>`- **${c.name}**: ${c.nodes.slice(0,10).map(label).join(", ")}`).join("\n"):"")+
     [["yer","Bahsedilen yerler"],["ozel","Kişi, kurum ve markalar"],["kalip","Kalıp ifadeler"]].map(([ty,ti])=>{const L=entList(ty);return L.length?`\n\n## ${ti}\n\n`+L.map(n=>`- ${label(n)} (${n.c})`).join("\n"):""}).join("")+
     (R.pairs.length?"\n\n## En güçlü bağlar\n\n"+R.pairs.map(([a,b,w])=>`- ${a} – ${b} (${w})`).join("\n"):"")+"\n"};
-  document.getElementById("rpCopy").onclick=async e=>{try{await navigator.clipboard.writeText(md());e.target.textContent="Kopyalandı"}catch(_){e.target.textContent="Kopyalanamadı"}setTimeout(()=>e.target.textContent="Raporu kopyala",1500)};
-  document.getElementById("rpMd").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([md()],{type:"text/markdown"}));a.download="konusma-raporu.md";a.click()};
+  document.getElementById("rpCopy").onclick=async e=>{try{await navigator.clipboard.writeText(MDE(md()));e.target.textContent="Kopyalandı"}catch(_){e.target.textContent="Kopyalanamadı"}setTimeout(()=>e.target.textContent="Raporu kopyala",1500)};
+  document.getElementById("rpMd").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([MDE(md())],{type:"text/markdown"}));a.download=EN?"speech-report.md":"konusma-raporu.md";a.click()};
 }
 function entList(type){return [...words.values()].filter(n=>n.type===type).sort((a,b)=>b.c-a.c)}
 function ent(type,title){const L=entList(type);if(!L.length)return "";
